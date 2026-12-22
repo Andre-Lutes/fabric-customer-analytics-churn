@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "06_churn_prediction"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b775224e-195c-978e-4b0d-2a317d2a30c8"
+  }
+}

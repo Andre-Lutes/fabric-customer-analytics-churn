@@ -1,0 +1,321 @@
+table customer_analytics
+	lineageTag: f48b9bf9-71e7-48e6-b294-930da1335324
+	sourceLineageTag: [gold].[customer_analytics]
+
+	measure 'Total Customers' =
+			
+			DISTINCTCOUNT(customer_analytics[customer_id])
+		formatString: 0
+		displayFolder: 01 - Business KPIs
+		lineageTag: c58259b2-a4e2-48e9-bf51-6c926d1702c4
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure 'Churned Customers' =
+			
+			CALCULATE(
+			    [Total Customers],
+			    customer_analytics[churn] = "Yes"
+			)
+		formatString: 0
+		displayFolder: 01 - Business KPIs
+		lineageTag: c61ac4dc-d9dd-4f9a-b444-63bfacb0d1f4
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Churn Rate' =
+			
+			DIVIDE(
+			    [Churned Customers],
+			    [Total Customers]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 01 - Business KPIs
+		lineageTag: 2dba1d72-02d8-40d8-833a-9044bf0e095f
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	measure 'Retained Customers' =
+			
+			[Total Customers] - [Churned Customers]
+		formatString: 0
+		displayFolder: 01 - Business KPIs
+		lineageTag: 7baa02aa-b9cd-455f-b5e7-da3874ec44cc
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure 'Average Monthly Charges' =
+			
+			AVERAGE(customer_analytics[monthly_charges])
+		formatString: #,0.00
+		displayFolder: 01 - Business KPIs
+		lineageTag: 0caf5313-7068-4a55-b13e-cd325f97e118
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	measure 'Average Tenure' =
+			
+			AVERAGE(customer_analytics[tenure])
+		formatString: 0.00
+		displayFolder: 01 - Business KPIs
+		lineageTag: cf840212-987b-4177-b07e-ef9eaede8bf4
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	column customer_id
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 543d8967-c302-4759-9abc-9fe8e5afe464
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: bdcb1f7b-3684-476e-984d-0e5dbe95a890
+		sourceLineageTag: gender
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column senior_citizen
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: f15af5fd-67d5-41c6-ad68-5e67e5537554
+		sourceLineageTag: senior_citizen
+		summarizeBy: none
+		sourceColumn: senior_citizen
+
+		annotation SummarizationSetBy = Automatic
+
+	column partner
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 4971f1a4-acc5-4e0a-ad2e-bca6e79fbc9d
+		sourceLineageTag: partner
+		summarizeBy: none
+		sourceColumn: partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column dependents
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 36234c91-04d1-43db-a6c5-05cabc79bc31
+		sourceLineageTag: dependents
+		summarizeBy: none
+		sourceColumn: dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0864a7d8-6056-4cfa-843f-c14e6c9cb422
+		sourceLineageTag: tenure
+		summarizeBy: none
+		sourceColumn: tenure
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_group
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: d0741924-1b18-4e20-93fd-e289c39f038d
+		sourceLineageTag: tenure_group
+		summarizeBy: none
+		sourceColumn: tenure_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone_service
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 00621778-3744-43dd-9fc9-9862d28e8152
+		sourceLineageTag: phone_service
+		summarizeBy: none
+		sourceColumn: phone_service
+
+		annotation SummarizationSetBy = Automatic
+
+	column multiple_lines
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 38849962-72d6-4db3-be4c-1f78652c1b84
+		sourceLineageTag: multiple_lines
+		summarizeBy: none
+		sourceColumn: multiple_lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column internet_service
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 4a341914-750f-47cd-85cf-a246d838db34
+		sourceLineageTag: internet_service
+		summarizeBy: none
+		sourceColumn: internet_service
+
+		annotation SummarizationSetBy = Automatic
+
+	column online_security
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: bcf8d1b1-8f90-46e9-ab78-9b6dbad5281c
+		sourceLineageTag: online_security
+		summarizeBy: none
+		sourceColumn: online_security
+
+		annotation SummarizationSetBy = Automatic
+
+	column online_backup
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 4901bd2f-14a7-4f87-aa58-004915323b18
+		sourceLineageTag: online_backup
+		summarizeBy: none
+		sourceColumn: online_backup
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_protection
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: f126a7e2-f1d4-4e16-9dc1-6c81a63a6096
+		sourceLineageTag: device_protection
+		summarizeBy: none
+		sourceColumn: device_protection
+
+		annotation SummarizationSetBy = Automatic
+
+	column tech_support
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 4ac47a5f-ad17-4817-9a2a-0824593cd805
+		sourceLineageTag: tech_support
+		summarizeBy: none
+		sourceColumn: tech_support
+
+		annotation SummarizationSetBy = Automatic
+
+	column streaming_tv
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 61c20518-efa9-40d8-b563-7941ad851bad
+		sourceLineageTag: streaming_tv
+		summarizeBy: none
+		sourceColumn: streaming_tv
+
+		annotation SummarizationSetBy = Automatic
+
+	column streaming_movies
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: a31d495e-c5ad-48bd-b4d6-37a8092ddfa3
+		sourceLineageTag: streaming_movies
+		summarizeBy: none
+		sourceColumn: streaming_movies
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 2c1a265a-c035-466d-b2ef-7a8179f160fb
+		sourceLineageTag: contract
+		summarizeBy: none
+		sourceColumn: contract
+
+		annotation SummarizationSetBy = Automatic
+
+	column paperless_billing
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 4a77d825-e26b-4c25-a865-b78d2902d97e
+		sourceLineageTag: paperless_billing
+		summarizeBy: none
+		sourceColumn: paperless_billing
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: acedfddb-b38c-48b4-a00b-5178e49ea90e
+		sourceLineageTag: payment_method
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_charges
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(12, 2)
+		lineageTag: ee3b85dc-0ba7-4fa2-abb8-2df5234c3e0f
+		sourceLineageTag: monthly_charges
+		summarizeBy: none
+		sourceColumn: monthly_charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column total_charges
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(12, 2)
+		lineageTag: 52cf3599-3f0a-4010-bdc7-a2433f4c7aee
+		sourceLineageTag: total_charges
+		summarizeBy: none
+		sourceColumn: total_charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column churn
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: ce6a5489-b2af-4b44-9b27-249f937b79af
+		sourceLineageTag: churn
+		summarizeBy: none
+		sourceColumn: churn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customer_analytics = entity
+		mode: directLake
+		source
+			entityName: customer_analytics
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

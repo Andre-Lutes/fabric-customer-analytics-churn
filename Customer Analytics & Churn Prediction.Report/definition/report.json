@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/2.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY25SU12",
+      "type": "SharedResources",
+      "reportVersionAtImport": "5.61"
+    },
+    "customTheme": {
+      "name": "Telco.json",
+      "type": "RegisteredResources",
+      "reportVersionAtImport": "5.61"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY25SU12",
+          "path": "BaseThemes/CY25SU12.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Telco.json",
+          "path": "Telco.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "03_exploratory_data_analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "739c89e6-c298-ad4b-45bf-437aed0bbf51"
+  }
+}

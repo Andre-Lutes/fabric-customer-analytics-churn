@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Customer Analytics & Churn Prediction"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "90f34db8-3f91-9440-4e3f-803ce455b3e3"
+  }
+}

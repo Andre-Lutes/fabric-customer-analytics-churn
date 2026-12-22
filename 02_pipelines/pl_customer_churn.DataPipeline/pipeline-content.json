@@ -1,0 +1,74 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "ab3a5d7d-78a2-8586-4a15-f0d556567bf0",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "sessionTag": "customer_churn_session"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_01_Bronze_Ingestion",
+        "description": "PT-BR: Ingestão dos dados brutos do dataset IBM Telco Customer Churn na camada Bronze, com validação estrutural, rastreabilidade e controle de reprocessamento.\n\nEN: Ingestion of raw IBM Telco Customer Churn data into the Bronze layer, including structural validation, traceability and reprocessing control.",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "2b163987-200b-adf3-4079-4504edd1a794",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "sessionTag": "customer_churn_session"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_02_Silver_Transformations",
+        "description": "PT-BR: Limpeza, padronização, tipagem e transformação dos dados da camada Bronze para Silver, com tratamento de valores ausentes, validação de qualidade e controle de reprocessamento.\n\nEN: Cleaning, standardization, data typing and transformation from the Bronze to the Silver layer, including missing value handling, data quality validation and reprocessing control.",
+        "dependsOn": [
+          {
+            "activity": "NB_01_Bronze_Ingestion",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "ff86104d-8696-96c2-45c8-90c18927ea6c",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "sessionTag": "customer_churn_session"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_04_Gold_Transformations",
+        "description": "PT-BR: Transformação dos dados da camada Silver em tabelas analíticas na camada Gold, destinadas à análise de clientes, indicadores de churn e consumo pelo Power BI.\n\nEN: Transformation of Silver layer data into analytical Gold tables for customer analytics, churn indicators and Power BI consumption.",
+        "dependsOn": [
+          {
+            "activity": "NB_02_Silver_Transformations",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

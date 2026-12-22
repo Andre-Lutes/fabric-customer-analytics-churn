@@ -1,0 +1,14 @@
+{
+  "name": "Telco",
+  "dataColors": [
+    "#087F79",
+    "#C84D39",
+    "#2964AF",
+    "#BD8127",
+    "#815D99",
+    "#4596AA"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#10263D",
+  "tableAccent": "#087F79"
+}

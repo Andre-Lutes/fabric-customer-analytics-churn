@@ -1,0 +1,4 @@
+relationship 14766f6a-0acd-d055-daf9-9e83bbe3ea7e
+	fromColumn: churn_predictions.customer_id
+	toColumn: customer_analytics.customer_id
+

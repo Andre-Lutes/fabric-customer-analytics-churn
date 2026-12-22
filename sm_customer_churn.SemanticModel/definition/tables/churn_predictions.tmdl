@@ -1,0 +1,270 @@
+table churn_predictions
+	lineageTag: e042bc92-82d4-472f-8f04-2c67afb06bd9
+	sourceLineageTag: [gold].[churn_predictions]
+
+	measure 'Test Customers' =
+			
+			COALESCE(
+			    DISTINCTCOUNT(churn_predictions[customer_id]),
+			    0
+			)
+		formatString: 0
+		displayFolder: 02 - Classification Metrics
+		lineageTag: be64a33e-b251-4232-bb35-0df363d0611a
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure 'Actual Churn' =
+			
+			CALCULATE(
+			    [Test Customers],
+			    churn_predictions[actual_churn] = 1
+			)
+		formatString: 0
+		displayFolder: 02 - Classification Metrics
+		lineageTag: 052183db-2f6e-4c68-9dfa-ed50045f3de5
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure 'Predicted Churn' =
+			
+			CALCULATE(
+			    [Test Customers],
+			    churn_predictions[predicted_churn] = 1
+			)
+		formatString: 0
+		displayFolder: 02 - Classification Metrics
+		lineageTag: d9883546-316c-4789-bc08-8978bc49cec8
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure 'True Positives' =
+			
+			CALCULATE(
+			    [Test Customers],
+			    churn_predictions[actual_churn] = 1,
+			    churn_predictions[predicted_churn] = 1
+			)
+		formatString: 0
+		displayFolder: 02 - Classification Metrics
+		lineageTag: 287fa438-6a14-4ffe-9399-eb3ef08ac4ba
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure 'True Negatives' =
+			
+			CALCULATE(
+			    [Test Customers],
+			    churn_predictions[actual_churn] = 0,
+			    churn_predictions[predicted_churn] = 0
+			)
+		formatString: 0
+		displayFolder: 02 - Classification Metrics
+		lineageTag: ea14c7c0-fb8f-4854-992c-bd504e87688d
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure 'False Positives' =
+			
+			CALCULATE(
+			    [Test Customers],
+			    churn_predictions[actual_churn] = 0,
+			    churn_predictions[predicted_churn] = 1
+			)
+		formatString: 0
+		displayFolder: 02 - Classification Metrics
+		lineageTag: dff57c4b-96d2-453c-8cb6-71d41a810cbf
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure 'False Negatives' =
+			
+			CALCULATE(
+			    [Test Customers],
+			    churn_predictions[actual_churn] = 1,
+			    churn_predictions[predicted_churn] = 0
+			)
+		formatString: 0
+		displayFolder: 02 - Classification Metrics
+		lineageTag: b00e70e7-8899-40a7-a9f3-5f825467eee7
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure Accuracy =
+			
+			DIVIDE(
+			    [True Positives] + [True Negatives],
+			    [Test Customers]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 03 - Model Performance
+		lineageTag: 977c734f-31b8-4e8b-bfdf-e6945e31d39b
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	measure Precision =
+			
+			DIVIDE(
+			    [True Positives],
+			    [True Positives] + [False Positives]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 03 - Model Performance
+		lineageTag: 774a42ee-2dd1-401b-8601-a04df6a2acdc
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	measure Recall =
+			
+			DIVIDE(
+			    COALESCE([True Positives], 0),
+			    [Actual Churn]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 03 - Model Performance
+		lineageTag: d099c425-4f08-4211-a7ba-3211b62c090c
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	measure F1-Score =
+			
+			DIVIDE(
+			    2 * [True Positives],
+			    2 * [True Positives] +
+			    [False Positives] +
+			    [False Negatives]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 03 - Model Performance
+		lineageTag: 9887ea35-0aac-476d-9eae-27296e4bea09
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	column customer_id
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: b3eeb5ef-16ed-4d74-927d-a672455be419
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_churn
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c277c9c9-2d99-4132-bd05-b5fbd81775f5
+		sourceLineageTag: actual_churn
+		summarizeBy: sum
+		sourceColumn: actual_churn
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_churn
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e5042ab8-9d2b-4c0b-9ff4-2ea034816f88
+		sourceLineageTag: predicted_churn
+		summarizeBy: sum
+		sourceColumn: predicted_churn
+
+		annotation SummarizationSetBy = Automatic
+
+	column churn_probability
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 4677ef7e-36e7-4f37-aec7-aa0ea7270d04
+		sourceLineageTag: churn_probability
+		summarizeBy: sum
+		sourceColumn: churn_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column churn_probability_pct
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 3b904214-8720-405c-a054-71e193cb7001
+		sourceLineageTag: churn_probability_pct
+		summarizeBy: sum
+		sourceColumn: churn_probability_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column model_version
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a0054e9c-4349-4a76-b4e4-1cefad695728
+		sourceLineageTag: model_version
+		summarizeBy: sum
+		sourceColumn: model_version
+
+		annotation SummarizationSetBy = Automatic
+
+	column threshold
+		dataType: double
+		sourceProviderType: float
+		lineageTag: c6ba1a7f-27d5-4623-864d-a052c488a200
+		sourceLineageTag: threshold
+		summarizeBy: sum
+		sourceColumn: threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dataset
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 5bdc98ed-060b-4d46-ae00-eec3a76d5946
+		sourceLineageTag: dataset
+		summarizeBy: none
+		sourceColumn: dataset
+
+		annotation SummarizationSetBy = Automatic
+
+	partition churn_predictions = entity
+		mode: directLake
+		source
+			entityName: churn_predictions
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+
