@@ -248,41 +248,6 @@ display(df_test.groupBy("label").count().orderBy("label"))
 # CELL ********************
 
 # ============================================================
-# 05 — Separação treino e teste | Train-test split
-# ============================================================
-
-# Dividir os dados | Split the dataset
-df_train, df_test = df_model.randomSplit(
-    [0.8, 0.2],
-    seed=42
-)
-
-# Contabilizar registros | Count records
-train_count = df_train.count()
-test_count = df_test.count()
-
-# Exibir resultados | Display results
-print(f"Registros de treino: {train_count}")
-print(f"Registros de teste: {test_count}")
-print(f"Total de registros: {train_count + test_count}")
-
-# Verificar distribuição do churn | Check churn distribution
-print("Churn - Treino")
-display(df_train.groupBy("label").count().orderBy("label"))
-
-print("Churn - Teste")
-display(df_test.groupBy("label").count().orderBy("label"))
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-# ============================================================
 # 06 — Indexação de categorias | Categorical indexing
 # ============================================================
 
